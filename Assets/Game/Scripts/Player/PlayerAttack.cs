@@ -41,7 +41,7 @@ public class PlayerAttack : MonoBehaviour
     private Vector3 GetAimPoint()
     {
         Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        if (Physics.Raycast(ray, out RaycastHit hit, 2000f, _layerMask, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, _layerMask, QueryTriggerInteraction.Ignore))
         {
             return hit.point;
         }

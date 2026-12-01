@@ -7,6 +7,7 @@ public class PlayerMove : MonoBehaviour
     private float _yaw = 0f;
     private float _pitch = 0f;
     private float _roll = 0f;
+    private float _boostSpeed = 1f;
     private void Update()
     {
         Rotation();
@@ -15,17 +16,28 @@ public class PlayerMove : MonoBehaviour
     private void Move()
     {
         float _verticalInput = Input.GetAxis("Vertical");
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            _boostSpeed = _velocity * 2;
+        }
+        else
+        {
+            _boostSpeed = _velocity * 1;
+        }
 
-        transform.position += _verticalInput * _velocity * transform.forward * Time.deltaTime;
+        transform.position += _boostSpeed * _verticalInput * Time.deltaTime * transform.forward;
     }
     private void Rotation()
     {
         float xMouse = Input.GetAxis("Mouse X") * _sensivity;
         float yMouse = Input.GetAxis("Mouse Y") * _sensivity;
-        _yaw += xMouse;
-        _pitch -= yMouse;
-        float targetRoll = -xMouse * 15f;
-        _roll = Mathf.Lerp(_roll, targetRoll, Time.deltaTime * 5f);
-        transform.localRotation = Quaternion.Euler(_pitch, _yaw, _roll);
+        transform.Rotate(Vector3.up, xMouse, Space.Self);
+        transform.Rotate(Vector3.right, -yMouse, Space.Self);
+        transform.Rotate(Vector3.forward, -xMouse, Space.Self);
+        //_yaw += xMouse;
+        //_pitch -= yMouse;
+        //float targetRoll = xMouse * 5f;
+        //_roll = Mathf.Lerp(_roll, targetRoll, Time.deltaTime /** 5f*/);
+        //transform.localRotation = Quaternion.Euler(_pitch, _yaw, _roll);
     }
 }

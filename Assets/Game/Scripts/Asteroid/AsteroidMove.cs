@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using Random = UnityEngine.Random;
 
 public class AsteroidMove : MonoBehaviour
 {

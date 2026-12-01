@@ -2,22 +2,31 @@ using UnityEngine;
 
 public class AsteroidSpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject[] _asteroids;
+    [SerializeField] private GameObject _asteroids;
+    [SerializeField] private Transform _spawnAsteroid;
+    [SerializeField] private int _asteroidAxis = 10;
+    [SerializeField] private float _asteroidGridOffset = 300f;
     private void Awake()
     {
         SpawnAsteroid();
     }
     private void SpawnAsteroid()
     {
-        for (int x = 0; x < _asteroids.Length; x++)
+        for (int i = 0; i < _asteroidAxis; i++)
         {
-            for (int y = 0; y < _asteroids.Length; y++)
+            for (int j = 0; j < _asteroidAxis; j++)
             {
-                for (int z = 0; z < _asteroids.Length; z++)
+                for (int k = 0; k < _asteroidAxis; k++)
                 {
-
+                    Spawn(i, j, k);
                 }
             }
         }
+    }
+    private void Spawn(int x, int y, int z)
+    {
+        float offset = Random.Range(-_asteroidGridOffset, _asteroidGridOffset);
+        Vector3 spawn = _spawnAsteroid.transform.position + new Vector3(x * offset, y * offset, z * offset);
+        Instantiate(_asteroids, spawn, Quaternion.identity, transform);
     }
 }

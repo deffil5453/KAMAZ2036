@@ -27,10 +27,6 @@ public class BulletControl : MonoBehaviour
 
     }
 
-    private void BulletMove()
-    {
-        transform.position += _speed * Time.deltaTime * transform.forward;
-    }
 
     public void Init(float attack)
     {
@@ -38,11 +34,12 @@ public class BulletControl : MonoBehaviour
     }
     private void BulletLive()
     {
-        BulletMove();
+        Vector3 prevPosition = transform.position;
+        transform.position += _speed * Time.deltaTime * transform.forward;
         float step = Time.deltaTime * _speed;
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, step, _targetMask))
+        if (Physics.Raycast(prevPosition, transform.forward, out RaycastHit hit, step, _targetMask))
         {
-            IDamagable damagable = hit.collider as IDamagable;
+            IDamagable damagable = hit.collider.GetComponentInParent<IDamagable>();
             if (damagable != null)
             {
                 HitInfo hitInfo = new HitInfo
@@ -54,8 +51,6 @@ public class BulletControl : MonoBehaviour
             }
             Deactivate();
         }
-
-
     }
 
     private void Deactivate()

@@ -12,7 +12,9 @@ public class EngineEffect : MonoBehaviour
         _particles = new ParticleSystem[_spawnPosition.Length];
         for (int i = 0; i < _spawnPosition.Length; i++)
         {
-            GameObject particle = Instantiate(_partyclePrefab, Vector3.zero, Quaternion.identity, _spawnPosition[i]);
+            GameObject particle = Instantiate(_partyclePrefab, _spawnPosition[i]);
+            particle.transform.localPosition = Vector3.zero;
+            particle.transform.localRotation = Quaternion.identity;
             _particles[i] = particle.GetComponent<ParticleSystem>();
             _particles[i].Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
