@@ -1,32 +1,43 @@
 using System;
 using UnityEngine;
 
-public class HealthSystem : MonoBehaviour, IDamagable
+public class HealthSystem : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float _currenthealth;
     [SerializeField] private float _maxHealth;
+    public float Currenthealth {  get; private set; }
     public event Action<float, float> OnDamaged;
     public event Action OnDeath;
     public event Action<float, float> OnHealthInizializied;
+    private bool _isDead = false;
     private void Awake()
     {
-        _currenthealth = _maxHealth;
+        Currenthealth = _maxHealth;
     }
     private void Start()
     {
-        OnHealthInizializied?.Invoke(_currenthealth, _maxHealth);
+        OnHealthInizializied?.Invoke(Currenthealth, _maxHealth);
     }
     public void TakeDamage(HitInfo hitInfo)
     {
-        _currenthealth -= hitInfo.Damage;
-        _currenthealth = Mathf.Clamp(_currenthealth, 0f, _maxHealth);
-        OnDamaged?.Invoke(_currenthealth, _maxHealth);
-
-        if (_currenthealth <= 0)
+        if (_isDead)
         {
-            OnDeath?.Invoke();
-            Destroy(gameObject);
+            return;
         }
+        Currenthealth -= hitInfo.Damage;
+        Currenthealth = Mathf.Clamp(Currenthealth, 0f, _maxHealth);
+        OnDamaged?.Invoke(Currenthealth, _maxHealth);
+
+        if (Currenthealth <= 0)
+        {
+            _isDead = true;
+            OnDeath?.Invoke();
+            Dead();
+        }
+
+    }
+    private void Dead()
+    {
+        Destroy(gameObject);
 
     }
 }

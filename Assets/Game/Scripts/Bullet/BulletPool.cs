@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 public class BulletPool : MonoBehaviour
 {
     public static BulletPool Instance;
-    [SerializeField] private List<GameObject> _bulletPlayer;
-    [SerializeField] private List<GameObject> _bulletEnemy;
+    //[SerializeField] private List<GameObject> _bulletPlayer;
+    //[SerializeField] private List<GameObject> _bulletEnemy;
     private Dictionary<GameObject, List<GameObject>> _bulletsPool = new Dictionary<GameObject, List<GameObject>>();
     private void Awake()
     {
@@ -28,8 +28,8 @@ public class BulletPool : MonoBehaviour
         {
             if (!Bullet.activeInHierarchy)
             {
-                Bullet.SetActive(true);
                 Bullet.transform.SetPositionAndRotation(position, rotation);
+                Bullet.SetActive(true);
                 return Bullet;
             }
         }

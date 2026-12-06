@@ -5,8 +5,13 @@ public class EngineEffect : MonoBehaviour
 {
     [SerializeField] private GameObject _partyclePrefab;
     [SerializeField] private Transform[] _spawnPosition;
+    [SerializeField] private PlayerInput _playerInput;
     private ParticleSystem[] _particles;
     private bool _moving = false;
+    private void Awake()
+    {
+        _playerInput = GetComponent<PlayerInput>();
+    }
     private void Start()
     {
         _particles = new ParticleSystem[_spawnPosition.Length];
@@ -25,13 +30,13 @@ public class EngineEffect : MonoBehaviour
         {
             return;
         }
-        if (Input.GetAxis("Vertical")>0.01f)
+        if (_playerInput.VerticalInput > 0.01f)
         {
             _moving = true;
         }
         else
         {
-            _moving= false;
+            _moving = false;
         }
 
         for (int i = 0; i < _particles.Length; i++)

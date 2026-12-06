@@ -4,7 +4,7 @@ public struct HitInfo
     public Vector3 HitPosition;
     public float Damage;
 }
-public interface IDamagable
+public interface IDamageable
 {
     void TakeDamage(HitInfo hitInfo);
 }

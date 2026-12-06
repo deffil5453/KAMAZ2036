@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51bd647a919445647b459a1807aaeb4f, type: 3}
+  m_Name: LaserDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::LaserDefinition
+  AttackAmount: 100
+  AttackSpeed: 2
+  DelayFiring: 0.3
+  LaserDistance: 1000
+  HitLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  LaserFireAudioClip: {fileID: 8300000, guid: ffa45816b43df074790e9986c5b85b3c, type: 3}
+  LaserReloadAudioClip: {fileID: 8300000, guid: f84a2bf3a6b43994a970dab1c4bc6fe8, type: 3}

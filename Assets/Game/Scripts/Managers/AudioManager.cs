@@ -4,7 +4,8 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
     [SerializeField] private AudioSource[] _audioSources;
-    
+    [SerializeField, Range(0F,1F)] private float _volume = 0F;
+
     private void Awake()
     {
         if (Instance == null)
@@ -19,7 +20,7 @@ public class AudioManager : MonoBehaviour
         {
             return;
         }
-        audioSource.PlayOneShot(clip, 1f);
+        audioSource.PlayOneShot(clip, _volume);
     }
     public void PlayMusic()
     {
@@ -41,7 +42,7 @@ public class AudioManager : MonoBehaviour
     {
         if (_audioSources.Length == 0)
         {
-            return null;            
+            return null;
         }
 
         foreach (AudioSource audioSource in _audioSources)
