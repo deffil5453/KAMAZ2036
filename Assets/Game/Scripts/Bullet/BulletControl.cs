@@ -5,17 +5,19 @@ public class BulletControl : MonoBehaviour
 {
     private BulletDefinition _bulletDefinition;
     //[SerializeField] private LayerMask _targetMask;
-    [SerializeField]private TrailRenderer _trailRender;
-  
+    [SerializeField] private TrailRenderer _trailRender;
+
     private void Awake()
     {
         _trailRender = GetComponent<TrailRenderer>();
+
+
     }
     private void OnEnable()
     {
-        
+
         _trailRender.enabled = true;
-        
+
     }
     private void Update()
     {

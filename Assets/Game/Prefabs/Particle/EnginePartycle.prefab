@@ -402,7 +402,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 150
+      scalar: 100
       minScalar: 150
       maxCurve:
         serializedVersion: 2

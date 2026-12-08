@@ -7,4 +7,5 @@ public class BulletDefinition : ScriptableObject
     public float LifeTime;
     public float SpeedProjectile;
     public LayerMask TargetMask;
+    public ParticleSystem HitParticle;
 }

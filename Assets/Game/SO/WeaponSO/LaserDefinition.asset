@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51bd647a919445647b459a1807aaeb4f, type: 3}
   m_Name: LaserDefinition
   m_EditorClassIdentifier: Assembly-CSharp::LaserDefinition
-  AttackAmount: 100
+  AttackAmount: 200
   AttackSpeed: 2
   DelayFiring: 0.3
   LaserDistance: 1000

@@ -7,7 +7,7 @@ public class AsteroidSpawner : MonoBehaviour
     [SerializeField] private Transform _spawnAsteroid;
     private int _asteroidAxis = 10;
     private float _asteroidGridOffset = 300f;
-    private float _saveRadius;
+    private float _saveRadius = 20f;
     private void Awake()
     {
         _asteroids = _meteoritWaveDefinition.Asteroids;
@@ -34,12 +34,12 @@ public class AsteroidSpawner : MonoBehaviour
     }
     private void Spawn(int x, int y, int z)
     {
-        float offset = Random.Range(-_asteroidGridOffset, _asteroidGridOffset);
-        Vector3 spawn = _spawnAsteroid.transform.position + new Vector3(x * offset + AsteroidSaveOffset(), y * offset + AsteroidSaveOffset(), z * offset + AsteroidSaveOffset());
+        //float offset = Random.Range(-_asteroidGridOffset, _asteroidGridOffset);
+        Vector3 spawn = _spawnAsteroid.transform.position + new Vector3(x * (_asteroidGridOffset - AsteroidSaveOffset()), y * (_asteroidGridOffset - AsteroidSaveOffset()), z * (_asteroidGridOffset - AsteroidSaveOffset()));
         Instantiate(_asteroids, spawn, Quaternion.identity, transform);
     }
     private float AsteroidSaveOffset()
     {
-        return Random.Range(-_saveRadius/ Random.Range(1, 4), _saveRadius/Random.Range(1, 4));
+        return Random.Range(-_saveRadius/ 4, _saveRadius/4);
     }
 }

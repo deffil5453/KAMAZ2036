@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.U2D;
 
-public class PlayerInput : MonoBehaviour, IShipInputMovement
+public class PlayerInput : MonoBehaviour, IShipInputMovement, IWeaponInput
 {
     [SerializeField] private float _sensivity = 2f;
 
@@ -13,7 +13,9 @@ public class PlayerInput : MonoBehaviour, IShipInputMovement
 
     public bool IsShiftHeld { get; private set; }
 
-    public bool IsShootHeld { get; private set; }
+    public bool IsPrimaryShootHeld { get; private set; }
+
+    public bool IsSecondaryShootHeld { get; private set; }
 
     private void Start()
     {
@@ -35,12 +37,21 @@ public class PlayerInput : MonoBehaviour, IShipInputMovement
 
         if (Input.GetMouseButton(0))
         {
-            IsShootHeld = true;
+            IsPrimaryShootHeld = true;
         }
         else
         {
-            IsShootHeld = false;
+            IsPrimaryShootHeld = false;
         }
+        if (Input.GetMouseButton(1))
+        {
+            IsSecondaryShootHeld = true;
+        }
+        else
+        {
+            IsSecondaryShootHeld = false;
+        }
+
 
     }
 

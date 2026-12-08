@@ -1,44 +1,55 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-
+public enum WeaponGroup
+{
+    Primary,
+    Secondary,
+}
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Camera _camera;
     [SerializeField] private float _convergenceDistance = 400f;
     [SerializeField] private LayerMask _layerMask;
-    [SerializeField] private PlayerInput _input;
+    [SerializeField] private IWeaponInput _input;
     private List<IWeapon> _weapons = new List<IWeapon>();
     private void Awake()
     {
-        _input = GetComponent<PlayerInput>();
+        _input = GetComponent<IWeaponInput>();
         _weapons = GetComponentsInChildren<IWeapon>().ToList();
     }
     private void Start()
     {
-        WeaponInizialize();
+        WeaponInitialize();
     }
     private void Update()
     {
-        if (_input.IsShootHeld )
-        {            
-            Shoot();
+        if (_input.IsPrimaryShootHeld)
+        {
+            Fire(WeaponGroup.Primary);
+        }
+        else if (_input.IsSecondaryShootHeld)
+        {
+            Fire(WeaponGroup.Secondary);
         }
     }
-    private void WeaponInizialize()
+    private void WeaponInitialize()
     {
         foreach (IWeapon weapon in _weapons)
         {
-            weapon.Inizialize();
+            weapon.Initialize();
         }
     }
-    private void Shoot()
+    private void Fire(WeaponGroup weaponGroup)
     {
         Vector3 aimPoint = GetAimPoint();
         foreach (IWeapon weapon in _weapons)
-        { 
-            weapon.Shoot(aimPoint);
-        }     
+        {
+            if (weapon.WeaponGroup == weaponGroup)
+            {
+                weapon.Shoot(aimPoint);
+            }
+        }
 
     }
     private Vector3 GetAimPoint()

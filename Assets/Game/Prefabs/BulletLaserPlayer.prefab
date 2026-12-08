@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7002234446480033577}
   - component: {fileID: 7973677092241517458}
   - component: {fileID: 3056269331072765352}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BulletLaserPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126,11 +126,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bc77110d4bce354fb82f317e0b91a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletControl
-  _speed: 600
-  _targetMask:
-    serializedVersion: 2
-    m_Bits: 119
-  _liveTime: 3
   _trailRender: {fileID: 3056269331072765352}
 --- !u!96 &3056269331072765352
 TrailRenderer:

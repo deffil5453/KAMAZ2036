@@ -6,5 +6,4 @@ public interface IShipInputMovement
     float YMouseInput { get; }
     float VerticalInput { get; }
     bool IsShiftHeld { get; }
-    bool IsShootHeld { get; }
 }

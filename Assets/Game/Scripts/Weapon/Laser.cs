@@ -3,8 +3,17 @@ using UnityEngine;
 
 public class Laser : MonoBehaviour, IWeapon
 {
+    [SerializeField] private WeaponGroup _weaponGroup = WeaponGroup.Secondary;
     [SerializeField] private LineRenderer _lineRenderer;
     [SerializeField] private LaserDefinition _laserDefinition;
+    public WeaponGroup WeaponGroup
+    {
+        get
+        {
+            return _weaponGroup;
+        }
+    }
+    private Vector3 _currentPosition;
     private AudioClip _fireAudioClip;
     private AudioClip _reloadAudioClip;
     private float _laserDistance = 200f;
@@ -15,8 +24,11 @@ public class Laser : MonoBehaviour, IWeapon
     private bool _isCanFire = true;
     private bool _isReloading = false;
     private LayerMask _hitLayerMask;
+    private Coroutine _firingCoroutine;
+    private WaitForSeconds _waitForSeconds;
     private void Update()
     {
+        UpdateLaser();
         //if (_isReloading)
         //{
         //    return;
@@ -33,7 +45,7 @@ public class Laser : MonoBehaviour, IWeapon
     {
         if (!_isCanFire)
         {
-            return;            
+            return;
         }
 
         _isCanFire = false;
@@ -41,11 +53,11 @@ public class Laser : MonoBehaviour, IWeapon
         Vector3 endPoint = transform.position + direction * _laserDistance;
 
         AudioManager.Instance.PlaySFX(_fireAudioClip);
-        if (Physics.Raycast(transform.position, direction, out RaycastHit hit,_laserDistance,_hitLayerMask))
+        if (Physics.Raycast(transform.position, direction, out RaycastHit hit, _laserDistance, _hitLayerMask))
         {
             endPoint = hit.point;
             IDamageable damagable = hit.transform.GetComponentInParent<IDamageable>();
-            if (damagable!=null)
+            if (damagable != null)
             {
                 HitInfo hitInfo = new HitInfo
                 {
@@ -56,21 +68,36 @@ public class Laser : MonoBehaviour, IWeapon
                 damagable.TakeDamage(hitInfo);
             }
         }
+        _currentPosition = endPoint;
+        VisualizeFiring(endPoint);
+        StartCoroutine(FiringCoroutine());
+    }
+
+    private void VisualizeFiring(Vector3 endPoint)
+    {
         _lineRenderer.enabled = true;
         _lineRenderer.SetPosition(0, transform.position);
         _lineRenderer.SetPosition(1, endPoint);
-        StartCoroutine(FilingCoroutine());
     }
-    private IEnumerator FilingCoroutine()
-    {        
-        yield return new WaitForSeconds(_delayFiring);
-        _lineRenderer.enabled = false; 
-        _lineRenderer.SetPosition(0, transform.position);
-        _lineRenderer.SetPosition(1, transform.position);
+
+    private IEnumerator FiringCoroutine()
+    {
+        yield return _waitForSeconds;
+        _lineRenderer.enabled = false;
         //_isReloading = true;
     }
 
-    public void Inizialize()
+    private void UpdateLaser()
+    {
+        if (!_lineRenderer.enabled)
+        {
+            return;
+        }
+        _lineRenderer.SetPosition(0, transform.position);
+        _lineRenderer.SetPosition(1, _currentPosition);
+    }
+
+    public void Initialize()
     {
         _attackAmount = _laserDefinition.AttackAmount;
         _laserDistance = _laserDefinition.LaserDistance;
@@ -79,5 +106,6 @@ public class Laser : MonoBehaviour, IWeapon
         _attackDelay = _laserDefinition.AttackSpeed;
         _fireAudioClip = _laserDefinition.LaserFireAudioClip;
         _reloadAudioClip = _laserDefinition.LaserReloadAudioClip;
+        _waitForSeconds = new WaitForSeconds(_delayFiring);
     }
 }
