@@ -3,6 +3,7 @@ using UnityEngine;
 public class AsteroidSpawner : MonoBehaviour
 {
     [SerializeField] private MeteoritWaveDefinition _meteoritWaveDefinition;
+    [SerializeField] private MeteoritDefinition _meteoritDefinition;
     private GameObject _asteroids;
     [SerializeField] private Transform _spawnAsteroid;
     private int _asteroidAxis = 10;
@@ -13,10 +14,10 @@ public class AsteroidSpawner : MonoBehaviour
         _asteroids = _meteoritWaveDefinition.Asteroids;
         _asteroidAxis = _meteoritWaveDefinition.AsteroidsPerAxis;
         _asteroidGridOffset = _meteoritWaveDefinition.AsteroidGridOffset;
-        _saveRadius=_meteoritWaveDefinition.SaveRadius;
+        _saveRadius = _meteoritWaveDefinition.SaveRadius;
     }
     private void Start()
-    {        
+    {
         SpawnAsteroid();
     }
     private void SpawnAsteroid()
@@ -34,12 +35,13 @@ public class AsteroidSpawner : MonoBehaviour
     }
     private void Spawn(int x, int y, int z)
     {
-        //float offset = Random.Range(-_asteroidGridOffset, _asteroidGridOffset);
-        Vector3 spawn = _spawnAsteroid.transform.position + new Vector3(x * (_asteroidGridOffset - AsteroidSaveOffset()), y * (_asteroidGridOffset - AsteroidSaveOffset()), z * (_asteroidGridOffset - AsteroidSaveOffset()));
-        Instantiate(_asteroids, spawn, Quaternion.identity, transform);
+        float offset = Random.Range(-_asteroidGridOffset, _asteroidGridOffset);
+        Vector3 spawn = _spawnAsteroid.transform.position + new Vector3(x * offset + AsteroidSaveOffset(), y * _asteroidGridOffset + AsteroidSaveOffset(), z * _asteroidGridOffset + AsteroidSaveOffset());
+        GameObject asteroid = Instantiate(_asteroids, spawn, Quaternion.identity, transform);
+        asteroid.GetComponent<AsteroidControl>().Initialize(_meteoritDefinition);
     }
     private float AsteroidSaveOffset()
     {
-        return Random.Range(-_saveRadius/ 4, _saveRadius/4);
+        return Random.Range(-_saveRadius / 4, _saveRadius / 4);
     }
 }

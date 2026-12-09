@@ -17,10 +17,7 @@ public class PlayerInput : MonoBehaviour, IShipInputMovement, IWeaponInput
 
     public bool IsSecondaryShootHeld { get; private set; }
 
-    private void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-    }
+    
     private void Update()
     {
         XMouseInput = Input.GetAxis("Mouse X") * _sensivity;

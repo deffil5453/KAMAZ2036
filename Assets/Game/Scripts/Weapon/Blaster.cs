@@ -37,10 +37,14 @@ public class Blaster : MonoBehaviour, IWeapon
         _isCanFire = false;
         _currentTime = 0f;
         AudioManager.Instance.PlaySFX(_audioClip);
-        
+
         Vector3 direction = (aimPoint - transform.position).normalized;
         GameObject bullet = BulletPool.Instance.SpawnBullet(_bulletDefinition.PrefabBullet, transform.position, Quaternion.LookRotation(direction));
-        bullet.GetComponent<BulletControl>().Init(_bulletDefinition);
+        if (bullet != null)
+        {
+            bullet.GetComponent<BulletControl>().Init(_bulletDefinition);
+
+        }
     }
 
     public void Initialize()

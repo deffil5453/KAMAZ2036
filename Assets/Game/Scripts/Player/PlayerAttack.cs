@@ -9,8 +9,8 @@ public enum WeaponGroup
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Camera _camera;
-    [SerializeField] private float _convergenceDistance = 400f;
-    [SerializeField] private LayerMask _layerMask;
+    private float _convergenceDistance = 400f;
+    private LayerMask _targetLayerMask;
     [SerializeField] private IWeaponInput _input;
     private List<IWeapon> _weapons = new List<IWeapon>();
     private void Awake()
@@ -22,13 +22,18 @@ public class PlayerAttack : MonoBehaviour
     {
         WeaponInitialize();
     }
+    public void Initialize(float convergenceDistance, LayerMask targetLayerMask)
+    {
+        _convergenceDistance = convergenceDistance;
+        _targetLayerMask = targetLayerMask;
+    }
     private void Update()
     {
         if (_input.IsPrimaryShootHeld)
         {
             Fire(WeaponGroup.Primary);
         }
-        else if (_input.IsSecondaryShootHeld)
+        if (_input.IsSecondaryShootHeld)
         {
             Fire(WeaponGroup.Secondary);
         }
@@ -55,7 +60,7 @@ public class PlayerAttack : MonoBehaviour
     private Vector3 GetAimPoint()
     {
         Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, _layerMask))
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, _targetLayerMask))
         {
             return hit.point;
         }

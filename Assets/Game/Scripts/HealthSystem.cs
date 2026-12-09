@@ -3,18 +3,17 @@ using UnityEngine;
 
 public class HealthSystem : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float _maxHealth;
+    private float _maxHealth = 100f;
     public float Currenthealth {  get; private set; }
     public event Action<float, float> OnDamaged;
     public event Action OnDeath;
     public event Action<float, float> OnHealthInizializied;
     private bool _isDead = false;
-    private void Awake()
+   
+    public void Initialize(float healthAmount)
     {
+        _maxHealth = healthAmount;
         Currenthealth = _maxHealth;
-    }
-    private void Start()
-    {
         OnHealthInizializied?.Invoke(Currenthealth, _maxHealth);
     }
     public void TakeDamage(HitInfo hitInfo)
@@ -38,6 +37,5 @@ public class HealthSystem : MonoBehaviour, IDamageable
     private void Dead()
     {
         Destroy(gameObject);
-
     }
 }

@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-
+[RequireComponent(typeof(LineRenderer))]
 public class Laser : MonoBehaviour, IWeapon
 {
     [SerializeField] private WeaponGroup _weaponGroup = WeaponGroup.Secondary;
@@ -19,24 +19,38 @@ public class Laser : MonoBehaviour, IWeapon
     private float _laserDistance = 200f;
     private float _attackDelay = 1f;
     private float _delayFiring = 0.3f;
-    private float _attackAmount;
+    private float _attackAmount = 0f;
     private float _currentTime = 0f;
     private bool _isCanFire = true;
-    private bool _isReloading = false;
     private LayerMask _hitLayerMask;
     private Coroutine _firingCoroutine;
     private WaitForSeconds _waitForSeconds;
+    private void Awake()
+    {
+        if (_lineRenderer == null)
+        {
+            _lineRenderer = GetComponent<LineRenderer>();
+        }
+        _lineRenderer.enabled = false;
+    }
+    public void Initialize()
+    {
+        _attackAmount = _laserDefinition.AttackAmount;
+        _laserDistance = _laserDefinition.LaserDistance;
+        _delayFiring = _laserDefinition.DelayFiring;
+        _hitLayerMask = _laserDefinition.HitLayerMask;
+        _attackDelay = _laserDefinition.AttackSpeed;
+        _fireAudioClip = _laserDefinition.LaserFireAudioClip;
+        _reloadAudioClip = _laserDefinition.LaserReloadAudioClip;
+
+        _waitForSeconds = new WaitForSeconds(_delayFiring);
+    }
     private void Update()
     {
         UpdateLaser();
-        //if (_isReloading)
-        //{
-        //    return;
-        //}
         _currentTime += Time.deltaTime;
         if (_currentTime >= _attackDelay && !_isCanFire)
         {
-            //_isReloading = false;
             _currentTime = 0f;
             _isCanFire = true;
         }
@@ -70,7 +84,11 @@ public class Laser : MonoBehaviour, IWeapon
         }
         _currentPosition = endPoint;
         VisualizeFiring(endPoint);
-        StartCoroutine(FiringCoroutine());
+        if (_firingCoroutine!=null)
+        {
+            StopCoroutine(_firingCoroutine);
+        }
+        _firingCoroutine = StartCoroutine(FiringCoroutine());
     }
 
     private void VisualizeFiring(Vector3 endPoint)
@@ -83,8 +101,8 @@ public class Laser : MonoBehaviour, IWeapon
     private IEnumerator FiringCoroutine()
     {
         yield return _waitForSeconds;
+        _firingCoroutine = null;
         _lineRenderer.enabled = false;
-        //_isReloading = true;
     }
 
     private void UpdateLaser()
@@ -97,15 +115,5 @@ public class Laser : MonoBehaviour, IWeapon
         _lineRenderer.SetPosition(1, _currentPosition);
     }
 
-    public void Initialize()
-    {
-        _attackAmount = _laserDefinition.AttackAmount;
-        _laserDistance = _laserDefinition.LaserDistance;
-        _delayFiring = _laserDefinition.DelayFiring;
-        _hitLayerMask = _laserDefinition.HitLayerMask;
-        _attackDelay = _laserDefinition.AttackSpeed;
-        _fireAudioClip = _laserDefinition.LaserFireAudioClip;
-        _reloadAudioClip = _laserDefinition.LaserReloadAudioClip;
-        _waitForSeconds = new WaitForSeconds(_delayFiring);
-    }
+    
 }

@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 2579078089455657165}
   - component: {fileID: -8444858788976563531}
   - component: {fileID: 8503371433795068553}
-  - component: {fileID: 6737659960561621031}
   - component: {fileID: -3895208796854149478}
+  - component: {fileID: -6835573153420764948}
   m_Layer: 7
   m_Name: asteroid_mod_01_low
   m_TagString: Untagged
@@ -120,7 +120,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9b1478dd5862f4459da8ba215365c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  _maxHealth: 100
 --- !u!65 &8503371433795068553
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -142,21 +141,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.2801722, y: 1.1575818, z: 0.9358297}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6737659960561621031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2473184169725625250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abcfc932908bf974389c7726062be8fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyControl
-  _healthSystem: {fileID: 0}
-  _rigidbody: {fileID: 0}
-  _deadParticle: {fileID: 725748389856807712, guid: 4bda94453d2ca7444a0fff05b2d425f5, type: 3}
 --- !u!54 &-3895208796854149478
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -184,3 +168,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &-6835573153420764948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2473184169725625250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d3f6a343c72ef64d92bb6be79109a2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidControl
+  _healthSystem: {fileID: 0}
+  _asteroidMove: {fileID: 0}
+  _rigidbody: {fileID: 0}

@@ -13,15 +13,19 @@ public class AsteroidMove : MonoBehaviour
     {
         _rigidbody = GetComponent<Rigidbody>();
     }
-    private void Start()
+    public void Initialize(float minScale, float maxScale,float rotationSpeed)
     {
         _cashScale = transform.localScale;
+        _minScale = minScale;
+        _maxScale = maxScale;
+        _rotationSpeed = rotationSpeed;
         Vector3 newScale = new Vector3
             (Random.Range(_minScale, _maxScale),
             Random.Range(_minScale, _maxScale),
             Random.Range(_minScale, _maxScale));
         transform.localScale = new Vector3(_cashScale.x * newScale.x, _cashScale.y * newScale.y, _cashScale.z * newScale.z);
         _randomRotation = new Vector3(Random.Range(-_rotationSpeed, _rotationSpeed), Random.Range(-_rotationSpeed, _rotationSpeed), Random.Range(-_rotationSpeed, _rotationSpeed));
+        transform.rotation = Quaternion.Euler(_randomRotation);
     }
     private void FixedUpdate()
     {

@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyControl : MonoBehaviour
 {
     [SerializeField] private HealthSystem _healthSystem;
+    [SerializeField] private AsteroidMove _asteroidMove;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private ParticleSystem _deadParticle;
     private void Awake()

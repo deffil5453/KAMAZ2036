@@ -2,15 +2,34 @@ using UnityEngine;
 
 public class PlayerControl : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]private SpaceShipDefinition _shipDefinition;
+    private PlayerAttack playerAttack;
+    private PlayerMove _playerMove;
+    private HealthSystem _healthSystem;
+    private void Awake()
     {
-
+        playerAttack = GetComponent<PlayerAttack>();
+        _playerMove = GetComponent<PlayerMove>();
+        _healthSystem = GetComponent<HealthSystem>();
     }
-
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        _healthSystem.OnDeath += Dead;
+        Initialize();
+        //Cursor.lockState = CursorLockMode.Locked;
+    }
+    private void Initialize()
+    {
+        _healthSystem.Initialize(_shipDefinition.Health);
+        _playerMove.Initialize(_shipDefinition.Velocity, _shipDefinition.LinearDrag);
+        playerAttack.Initialize(_shipDefinition.ConvergenceDistance, _shipDefinition.TargetLayerMask);
+    }
+    private void OnDestroy()
+    {
+        _healthSystem.OnDeath -= Dead;
+    }
+    private void Dead()
+    {
+        GameEvents.PlayerDead();
     }
 }
