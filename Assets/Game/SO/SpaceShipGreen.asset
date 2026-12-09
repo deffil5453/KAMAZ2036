@@ -15,7 +15,7 @@ MonoBehaviour:
   Health: 200
   Velocity: 10
   ConvergenceDistance: 1000
-  LinearDrag: 50
+  LinearDrag: 20
   TargetLayerMask:
     serializedVersion: 2
     m_Bits: 193

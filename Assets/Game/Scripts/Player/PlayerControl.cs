@@ -16,7 +16,7 @@ public class PlayerControl : MonoBehaviour
     {
         _healthSystem.OnDeath += Dead;
         Initialize();
-        //Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.Locked;
     }
     private void Initialize()
     {
