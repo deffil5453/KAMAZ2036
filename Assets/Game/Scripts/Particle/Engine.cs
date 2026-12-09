@@ -11,7 +11,7 @@ public class ParticleEngine
     public float BoostLengthMultiplier = 1f;
     public float MinBoostMultiplier = 1f;
     public float MaxBoostMultiplier = 2f;
-    private float _currentRatio;
+    private float _currentRatio = 0f;
     public void Visualize(float inputMove, bool isBoost = false)
     {
         if (ParticleSystem == null)
